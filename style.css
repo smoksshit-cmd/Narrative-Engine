@@ -1,0 +1,229 @@
+/* Narrative Engine — уникальный стиль v2 */
+
+/* ===== Главная панель ===== */
+.ne-panel {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 4px 0;
+}
+
+/* ===== Заголовок с кнопкой сворачивания ===== */
+.ne-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, rgba(100, 60, 180, 0.35), rgba(40, 80, 160, 0.3));
+    border: 1px solid rgba(140, 100, 255, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+}
+.ne-header:hover {
+    background: linear-gradient(135deg, rgba(100, 60, 180, 0.5), rgba(40, 80, 160, 0.45));
+}
+.ne-header-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.ne-collapse-icon {
+    font-size: 12px;
+    opacity: 0.7;
+    transition: transform 0.3s ease, opacity 0.2s;
+}
+.ne-header:hover .ne-collapse-icon { opacity: 1; }
+.ne-panel.ne-collapsed .ne-collapse-icon { transform: rotate(-90deg); }
+.ne-panel.ne-collapsed #ne-body { display: none; }
+
+/* ===== Тело (контент) ===== */
+#ne-body {
+    padding-top: 8px;
+}
+
+/* ===== Секции-карточки ===== */
+.ne-card {
+    background: rgba(30, 25, 55, 0.5);
+    border: 1px solid rgba(140, 100, 255, 0.15);
+    border-left: 3px solid rgba(140, 100, 255, 0.4);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+}
+.ne-card:hover {
+    border-left-color: rgba(140, 100, 255, 0.7);
+}
+
+/* ===== Заголовок секции ===== */
+.ne-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.ne-card-icon {
+    font-size: 16px;
+    width: 24px;
+    text-align: center;
+}
+.ne-card-title {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    opacity: 0.9;
+}
+
+/* ===== Переключатель (toggle) — другой дизайн ===== */
+.ne-switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+.ne-switch input { opacity: 0; width: 0; height: 0; }
+.ne-switch-slider {
+    position: absolute; inset: 0;
+    cursor: pointer;
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.25s;
+}
+.ne-switch-slider::before {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    left: 2px; top: 2px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    transition: transform 0.25s;
+}
+.ne-switch input:checked + .ne-switch-slider {
+    background: rgba(120, 80, 220, 0.7);
+    border-color: rgba(140, 100, 255, 0.5);
+}
+.ne-switch input:checked + .ne-switch-slider::before {
+    transform: translateX(16px);
+    background: #fff;
+}
+
+/* Маленький switch для секций */
+.ne-switch-sm { width: 28px; height: 16px; }
+.ne-switch-sm .ne-switch-slider::before { width: 10px; height: 10px; left: 2px; top: 2px; }
+.ne-switch-sm input:checked + .ne-switch-slider::before { transform: translateX(12px); }
+
+/* ===== Строки настроек ===== */
+.ne-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+.ne-lbl {
+    font-size: 12px;
+    opacity: 0.75;
+    min-width: 140px;
+    flex-shrink: 0;
+}
+.ne-hint {
+    font-size: 11px;
+    opacity: 0.45;
+    font-style: italic;
+    margin-bottom: 6px;
+    padding-left: 32px;
+}
+
+/* ===== Поля ввода ===== */
+.ne-input {
+    flex: 1; min-width: 140px;
+    font-size: 12px; padding: 5px 10px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(140, 100, 255, 0.2);
+    border-radius: 5px;
+    color: var(--SmartThemeBodyColor, #ddd);
+    transition: border-color 0.2s;
+}
+.ne-input:focus {
+    outline: none;
+    border-color: rgba(140, 100, 255, 0.5);
+}
+.ne-input::placeholder { opacity: 0.3; }
+.ne-input-sm {
+    width: 60px; min-width: 60px; flex: none;
+    text-align: center;
+}
+
+/* ===== Слайдер ===== */
+.ne-slider {
+    flex: 1; min-width: 90px;
+    accent-color: rgba(140, 100, 255, 0.8);
+}
+
+/* ===== Кнопки ===== */
+.ne-btn {
+    font-size: 12px; padding: 5px 12px;
+    cursor: pointer; white-space: nowrap;
+    background: rgba(120, 80, 220, 0.25);
+    border: 1px solid rgba(140, 100, 255, 0.3);
+    border-radius: 6px;
+    color: var(--SmartThemeBodyColor, #ddd);
+    transition: all 0.2s;
+}
+.ne-btn:hover {
+    background: rgba(120, 80, 220, 0.45);
+    border-color: rgba(140, 100, 255, 0.5);
+}
+.ne-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== Бейдж сцены ===== */
+.ne-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(120, 80, 220, 0.5);
+    color: #fff;
+    margin-left: auto;
+}
+
+/* ===== Радиокнопки ===== */
+.ne-radios { display: flex; flex-wrap: wrap; gap: 12px; }
+.ne-radios label {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12px; cursor: pointer; opacity: 0.75;
+}
+.ne-radios label:hover { opacity: 1; }
+
+/* ===== Лог бросков ===== */
+.ne-log {
+    max-height: 160px;
+    overflow-y: auto;
+    font-size: 11px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(140, 100, 255, 0.1);
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin-top: 6px;
+}
+.ne-log-entry {
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.ne-log-entry:last-child { border-bottom: none; }
+.ne-log-empty {
+    opacity: 0.35; font-style: italic; text-align: center;
+    padding: 8px 0;
+}
+.ne-log-reroll {
+    font-size: 10px; cursor: pointer; opacity: 0.5;
+    margin-left: 6px; background: none; border: none;
+    color: var(--SmartThemeBodyColor, #ddd);
+}
+.ne-log-reroll:hover { opacity: 1; }
